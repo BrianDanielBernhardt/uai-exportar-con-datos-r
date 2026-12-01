@@ -59,11 +59,11 @@ El **script didáctico** está en `R/07_eda_baci_argentina.R` (limpieza, tablas,
 
 ## Presentación
 
-Se incluye el PDF actualizado en `slides/Exportar_con_éxito.pdf` (mismo nombre que la presentación ya enlazada desde la web) y su fuente LaTeX `slides/Exportar_con_exito_BACI.tex`, con nuevas secciones sobre BACI. Las figuras BACI aparecerán en las diapositivas al generarlas y recompilar el `.tex`. **Antes de publicarlo**, verificar que está permitido difundir las figuras basadas en datos del Observatorio de Exportaciones de Rosario que aparecen en el caso opcional.
+Se incluye el PDF  en `slides/Exportar_con_éxito.pdf`.
 
 ## Caso adicional: Aduana de Rosario
 
-El ejercicio sobre registros de agosto de 2025 es **opcional**. Su CSV no está incluido ni autorizado para redistribución pública en este repositorio. Para ejecutarlo, se necesita disponer legítimamente de `data/rosario_agosto_2025_demo.csv` y consultar las variables descritas en `docs/diccionario_variables.md`. No debe confundirse el registro de la *Aduana de Rosario* con todo el movimiento físico del *Puerto de Rosario*. Los estados administrativos y los criterios de cálculo de valores FOB deben validarse antes de formular conclusiones oficiales.
+Para ejecutarlo, se necesita disponer de `data/rosario_agosto_2025_demo.csv` y consultar las variables descritas en `docs/diccionario_variables.md`. 
 
 ## Interpretación y limitaciones
 
@@ -77,9 +77,3 @@ El ejercicio sobre registros de agosto de 2025 es **opcional**. Su CSV no está 
 
 **Derechos y licencias:** no se asigna por defecto una licencia de reutilización al código. Los datos y gráficos derivados de terceros pueden estar sujetos a condiciones de uso independientes. Se recomienda establecer una licencia de software una vez decidido cómo compartir los scripts.
 
-
-### Actualizar las diapositivas con gráficos BACI reales
-
-El PDF de este ZIP incluye **diapositivas explicativas para BACI**, pero no figuras basadas en datos que todavía no descargamos. Al ejecutar los scripts, ejecutar `source("copiar_figuras_a_slides.R")` para copiar las imágenes a `slides/figuras/`, y compilar `Exportar_con_exito_BACI.tex` desde `slides/` (dos pasadas de pdfLaTeX). El PDF recompilado insertará las figuras reales automáticamente. Si no existen, muestra instrucciones metodológicas, no gráficos inventados.
-
-El PDF resultante debe subirse a GitHub **con el mismo nombre que el PDF anterior**: `slides/Exportar_con_éxito.pdf`, para preservar el enlace de tu sitio personal.
