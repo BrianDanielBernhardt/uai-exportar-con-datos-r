@@ -1,37 +1,27 @@
-# ========================================================================
-# CASO 1 - PRIMEROS PASOS EN R Y EXPLORACION DE LOS DATOS
-# Ejecutar: source('R/02_introduccion_y_exploracion.R')
-# ========================================================================
+# 02 - PRIMEROS PASOS EN R: EXPLORAR UN DATASET
+# Ejecutar bloques seleccionados con Ctrl+Enter (o Cmd+Enter en Mac).
+
 source("R/00_utilidades.R", encoding = "UTF-8")
-comprobar_proyecto()
-comprobar_paquetes()
 
-ruta <- "data/banco_mundial_2023.csv"
-if (!file.exists(ruta)) stop("Primero ejecuta R/01_descargar_banco_mundial.R")
+# 1. Leer datos
+bm <- read_csv("data/banco_mundial_2023.csv", show_col_types = FALSE)
 
-# 1) Leer el archivo CSV. No hay rutas absolutas de Windows/Mac.
-bm <- readr::read_csv(ruta, show_col_types = FALSE)
+# 2. Reconocer el tamaño y las variables
+print(nrow(bm))          # Numero de observaciones
+print(ncol(bm))          # Numero de columnas
+print(head(bm))          # Primeras seis filas
+print(names(bm))         # Nombres de las columnas
+str(bm)           # Tipo de cada columna
 
-# 2) ¿Cuantas observaciones y cuantas columnas hay?
-cat("\nCantidad de paises/territorios:", nrow(bm), "\n")
-cat("Cantidad de variables:", ncol(bm), "\n")
-
-# 3) Revisar las primeras filas, nombres y tipos de variables.
-print(utils::head(bm, 6))
-print(names(bm))
-str(bm)
-
-# 4) Diferenciar variable numerica y categorica.
-# country es texto, pib_per_capita_usd es un numero.
+# 3. Describir una variable numerica
 print(summary(bm$pib_per_capita_usd))
-print(table(is.na(bm$pib_per_capita_usd)))
+print(table(is.na(bm$pib_per_capita_usd)))  # TRUE indica un dato faltante
 
-# 5) Ejemplo de filtro: paises con PIB per capita superior a USD 20.000.
-paises_ejemplo <- bm |>
-  dplyr::filter(!is.na(pib_per_capita_usd), pib_per_capita_usd > 20000) |>
-  dplyr::select(country, pib_per_capita_usd) |>
-  dplyr::arrange(dplyr::desc(pib_per_capita_usd))
-cat("\nEjemplo de filtro (solo se muestra en consola):\n")
-print(utils::head(paises_ejemplo, 10))
+# 4. Filtro sencillo: PIB por habitante mayor a 20.000 USD
+paises_ejemplo <- bm %>%
+  filter(!is.na(pib_per_capita_usd), pib_per_capita_usd > 20000) %>%
+  select(country, pib_per_capita_usd) %>%
+  arrange(desc(pib_per_capita_usd))
 
-# No se exportan tablas: los resultados tabulares quedan en la consola.
+print(head(paises_ejemplo, 10))
+# Las tablas se muestran en RStudio, pero no se guardan en output/.

@@ -1,23 +1,17 @@
-# ==============================================================
-# INSTALACION INICIAL: ejecutar una sola vez desde RStudio.
-# El proyecto necesita conexion a internet en la primera descarga.
-# ==============================================================
+# 00 - INSTALAR PAQUETES (una sola vez, en Posit Cloud o RStudio)
+# Los tres casos usan los mismos cinco paquetes.
+# Los paquetes que ya estan instalados NO se vuelven a instalar.
 
-# Los mapas se construyen con polygons de {maps}.
-# {countrycode} permite vincular territorios del mapa con codigos ISO3 del BM.
-# Esta alternativa evita instalar paquetes GIS grandes como sf/terra.
-paquetes <- c("WDI", "dplyr", "ggplot2", "readr", "maps", "countrycode")
-faltan <- paquetes[!vapply(paquetes, requireNamespace, logical(1), quietly = TRUE)]
+paquetes <- c("dplyr", "ggplot2", "readr", "maps", "countrycode")
 
-if (length(faltan) > 0) {
-  message("Instalando paquetes: ", paste(faltan, collapse = ", "))
-  install.packages(faltan, repos = "https://cloud.r-project.org")
-} else {
-  message("Todos los paquetes ya estan instalados.")
-}
+# installed.packages() lista lo que ya tenemos.
+instalados <- rownames(installed.packages())
+faltan <- setdiff(paquetes, instalados)
 
-faltantes_finales <- paquetes[!vapply(paquetes, requireNamespace, logical(1), quietly = TRUE)]
-if (length(faltantes_finales)) {
-  stop("No se instalaron algunos paquetes: ", paste(faltantes_finales, collapse = ", "))
-}
-message("Instalacion completada. Ejecuta: source('ejecutar_banco_mundial.R')")
+# En Posit Cloud se usa el repositorio configurado en la plataforma.
+# Con un vector vacio, R no instala ningun paquete.
+install.packages(faltan)
+
+# Para trabajar con el CSV de 2023 NO es necesario instalar WDI.
+# Solo para descargar datos nuevos del Banco Mundial:
+# install.packages("WDI")
