@@ -8,10 +8,10 @@ Seminario UAI · 3 de diciembre de 2026 · Complemento al caso Banco Mundial.
 
 Cada fila representa un flujo positivo **año-exportador-importador-producto HS6**, no una operación aduanera individual ni una empresa. Columnas: `t` año, `i` código numérico del exportador, `j` código numérico del importador, `k` producto HS6 (texto de 6 dígitos), `v` **miles de USD corrientes** y `q` **toneladas** (puede faltar). BACI reconcilia datos espejo y expresa los flujos en una base FOB armonizada. **No equivale a estadísticas CIF oficiales de importación ni al comercio de servicios.**
 
-## Paso A: descargar y preparar UNA VEZ (no durante la clase)
+## Paso A: descargar y preparar UNA VEZ 
 
 1. Desde CEPII descargar la versión **HS22 V202601** (contiene 2022, 2023 y 2024).
-2. Guardar el ZIP como `data/raw/BACI_HS22_V202601.zip`. No subir el ZIP global a GitHub.
+2. Guardar el ZIP como `data/raw/BACI_HS22_V202601.zip`. 
 3. En RStudio local, desde la raíz de este proyecto, ejecutar:
 
 ```r
@@ -32,8 +32,7 @@ El script lee los datos globales por **bloques de 100.000 filas**, conserva fila
 ```r
 source("ejecutar_baci_argentina.R", encoding = "UTF-8")
 ```
-
-O mostrar poco a poco `R/07_eda_baci_argentina.R` y `R/08_series_temporales_baci.R`. En la consola aparecen tablas numeradas: calidad de datos, totales, socios, HS2, HS6 y composición anual. **Solo se escriben imágenes PNG en `output/`.**
+En la consola aparecen tablas numeradas: calidad de datos, totales, socios, HS2, HS6 y composición anual. **Solo se escriben imágenes PNG en `output/`.**
 
 ## Archivos de figuras
 
@@ -68,8 +67,5 @@ El **área al 100%** permite analizar si la estructura por HS2 se modifica, aunq
 
 **Licencia:** Etalab Open Licence 2.0; la fuente debe atribuirse como CEPII BACI HS22 V202601. Metodología: Gaulier y Zignago (2010), CEPII WP 2010-23. CEPII advierte que valores recientes pueden revisarse en publicaciones futuras y recomienda no mezclar versiones.
 
-**Nota de honestidad:** Este paquete entrega el procesamiento reproducible, pero no aporta los CSV ni gráficos BACI reales hasta que se descargue el material oficial. No se han inventado resultados. Después de preparar el recorte y ejecutar el script, se pueden agregar los tres CSV pequeños y las 13 figuras a GitHub para una ejecución directa en Posit Cloud.
 
-## Actualizar el PDF de las diapositivas con las figuras reales
 
-Después de generar las imágenes BACI, ejecutar `source("copiar_figuras_a_slides.R")`. Así se copian los PNG de `output/` a `slides/figuras/`. Luego compilar `slides/Exportar_con_exito_BACI.tex` localmente o en Overleaf y guardar el resultado como `slides/Exportar_con_éxito.pdf`. Las diapositivas mostrarán automáticamente los gráficos reales en lugar de las actividades metodológicas preliminares.
